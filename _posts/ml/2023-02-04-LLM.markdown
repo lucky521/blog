@@ -154,6 +154,12 @@ GPT模型输出的logits， key_states， value_states，key_states.3，value_st
 MoE 层被用于替代密集的前馈网络（FFN）层，每个 MoE 层包含一定数量的 expert，每个 expert 都是一个神经网络，每次只有其中部分 expert 参与计算。从这个角度看，整体上的计算是稀疏的，而被选中的 experts 的计算又是并行的。
 https://zhuanlan.zhihu.com/p/28558622452
 
+
+* Router：通常只是一个线性层
+* Expert：通常就是一个 SwiGLU FFN
+
+
+
 ## CausalLM
 CausalLM 是“只看过去，预测未来”；非 CausalLM（如 BERT）是“看上下文，完形填空”。目前的主流大模型（如 GPT-4）几乎都采用 CausalLM (Decoder-only)
 
@@ -242,7 +248,7 @@ https://github.com/karpathy/llama2.c
 # 开源大模型
 * llama
 * falcon
-* chatGLM 
+* GLM 
   * 教学：
     * https://keg.cs.tsinghua.edu.cn/jietang/publications/ChatGLM&Beyond.pdf
     * https://www.bilibili.com/video/BV1x34y1A7uQ
@@ -256,11 +262,8 @@ https://github.com/karpathy/llama2.c
     * RotaryEmbedding 位置编码
     * GLMTransformer
     * RMSNorm
-* baichuan
 * qwen
   * https://github.com/QwenLM/Qwen
-* bloom
-  * https://huggingface.co/bigscience/bloom
 * DeepSeek
   * https://arxiv.org/pdf/2412.19437
   * DeepSeek对模型架构进行了全方位创新。它提出的一种崭新的MLA（一种新的多头潜在注意力机制）架构，把显存占用降到了过去最常用的MHA架构的5%-13%，同时，它独创的DeepSeekMoESparse结构，也把计算量降到极致，所有这些最终促成了成本的下降。
@@ -412,14 +415,12 @@ https://www.high-flyer.cn/blog/flash_attn/
 
 
 
-# LLM大模型部署 inference/runtime
+# LLM大模型推理 inference/runtime
 推荐阅读[LLM 的推理优化技术纵览](https://zhuanlan.zhihu.com/p/642412124)
-
 
 ## fastllm
 https://github.com/ztxz16/fastllm
 https://zhuanlan.zhihu.com/p/646193833
-
 
 ## vllm(PagedAttention)
 vLLM 主要用于快速 LLM 推理和服务，其核心是 PagedAttention，这是一种新颖的注意力算法
@@ -447,9 +448,8 @@ https://github.com/NVIDIA/TensorRT-LLM
 ## FlashInfer
 https://github.com/flashinfer-ai/flashinfer
 
-## sglang
+## sglang(RadixAttention)
 https://github.com/sgl-project/sglang
-
 
 BasePrefixCache
 * match_prefix：匹配命中了哪些cache。
@@ -464,9 +464,13 @@ BasePrefixCache
 https://github.com/mit-han-lab/omniserve
 
 ## ollama
+https://github.com/ollama/ollama
 
 ## Xorbits Inference
 https://github.com/xorbitsai/inference
+
+## DeepInfer
+https://github.com/deepseek-ai/DeepInfer
 
 
 

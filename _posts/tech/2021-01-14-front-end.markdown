@@ -30,7 +30,6 @@ layout: post
 
 # 前后端开发模式
 [前后端分离技术体系](https://www.infoq.cn/article/mnftt4ubk5pql3jpnt6m)
-
 [浅谈前后端分离与不分离](https://www.cnblogs.com/-Bloom/p/10260824.html)
 
 ## 前后端不分离

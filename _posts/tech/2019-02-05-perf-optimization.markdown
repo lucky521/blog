@@ -6,6 +6,10 @@ layout: post
 
 一般来讲，一个程序的性能构成要件大概有三个，即算法复杂度、IO开销和并发能力。
 
+Roofline
+Nsight Systems、Nsight Compute、PyTorch Profiler、CUPTI 等工具
+
+
 # 计算优化方法
 
 向量化指令：现代处理器通常支持向量化指令集（如SSE、AVX等），可以同时对多个数据执行相同的操作，从而提高计算效率。ggml和Eigen都可能利用这些向量化指令来加速矩阵和向量运算。

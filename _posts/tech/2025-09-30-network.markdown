@@ -121,10 +121,14 @@ When using IBGDA, GPU and NIC directly exchange information necessary for commun
 NVSHMEM IBRC transport, which uses a proxy thread to manage communication
 
 
-# Collective Communication
+# 集合通信 Collective Communication
 广播（broadcast）、规约（reduction）、散播（scatter）和聚集（gather）
 
-集合通信相对P2P通信来讲，它的1对多或者多对多通信。
+集合通信相对P2P通信来讲，它的1对多或者多对多通信。点对点通信描述“一个进程向另一个进程发送数据”；集合通信则描述一个进程组共同完成的操作.
 集合通信最为典型的用例就是深度学习模型分布式训练时的梯度同步，就是用allreduce实现的。
 
 
+
+
+# NIXL
+NIXL (NVIDIA Inference Xfer Library) accelerates point-to-point data transfers

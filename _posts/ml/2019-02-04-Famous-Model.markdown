@@ -116,13 +116,12 @@ class MoE(tf.keras.Model):
         ]) for _ in range(num_experts)]
 
     def call(self, inputs):
-        gate_outputs = self.gate(inputs)  # 计算每个专家的权重
+        # 计算每个专家的权重
+        gate_outputs = self.gate(inputs)  
         # 选择权重最高的专家
         selected_expert_indices = tf.argmax(gate_outputs, axis=-1)
-        
         # 根据选择的专家索引获取专家输出
         expert_outputs = tf.stack([self.experts[i](inputs) for i in selected_expert_indices], axis=0)
-        
         # 由于每个样本只选择一个专家处理，所以这里不需要加权求和
         final_output = tf.gather(expert_outputs, tf.range(tf.shape(inputs)[0]), axis=0)
         return final_output
